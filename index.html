@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Generator - Mawiz Technologies Ltd</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Include html2canvas for downloading as image -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Include qrcode.js for QR code generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container no-print">
+        <!-- Sidebar for Inputs -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <img src="logo.png" alt="Mawiz Logo" class="sidebar-logo">
+                <h2>Mawiz Technologies</h2>
+            </div>
+
+            <div class="form-container">
+                <h3>Generate Certificate</h3>
+                <p>Enter the student details to generate their official certificate.</p>
+
+                <div class="input-group">
+                    <label for="studentName">Student Name</label>
+                    <input type="text" id="studentName" placeholder="e.g. John Doe" autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" placeholder="e.g. MT-2026-001" autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label for="courseName">Course / Program Name</label>
+                    <input type="text" id="courseName" placeholder="e.g. Full-Stack Web Development" autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label for="grade">Grade / Performance</label>
+                    <select id="grade">
+                        <option value="with Distinction">with Distinction</option>
+                        <option value="with Merit">with Merit</option>
+                        <option value="with Pass">with Pass</option>
+                        <option value="for Participation">for Participation</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="completionDate">Completion Date</label>
+                    <input type="date" id="completionDate">
+                </div>
+
+                <div class="input-group">
+                    <label for="issueDate">Issue Date</label>
+                    <input type="date" id="issueDate">
+                </div>
+
+                <div class="actions">
+                    <button id="downloadBtn" class="btn primary-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download Image
+                    </button>
+                    <button id="printBtn" class="btn secondary-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print PDF
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content for Certificate Preview -->
+        <main class="preview-area">
+            <div class="preview-header">
+                <h2>Live Preview</h2>
+            </div>
+
+            <div class="certificate-wrapper">
+                <!-- This is the actual certificate element -->
+                <div id="certificate" class="certificate">
+                    <!-- Watermark -->
+                    <div class="watermark">MAWIZ</div>
+
+                    <div class="cert-border-outer">
+                        <div class="cert-border-middle">
+                            <div class="cert-border-inner">
+                                <div class="cert-content">
+
+                                    <div class="cert-header">
+                                        <div class="cert-logo-container">
+                                            <img src="logo.png" alt="Mawiz Logo" class="cert-logo-img">
+                                            <div class="cert-header-text">
+                                                <div class="company-name">MAWIZ TECHNOLOGIES LTD</div>
+                                                <div class="company-sub">Empowering Africa Innovating Minds</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <h2 class="cert-title">Certificate of Completion</h2>
+
+                                    <p class="cert-subtitle">This certificate is proudly presented to</p>
+
+                                    <div class="student-name-container">
+                                        <h3 id="certName" class="student-name">[Student Name]</h3>
+                                    </div>
+
+                                    <p class="cert-description">
+                                        For successfully completing the comprehensive training program in
+                                    </p>
+
+                                    <h4 id="certCourse" class="course-name">[Course / Program Name]</h4>
+
+                                    <p class="completion-statement">Completed in <span id="certMonth">[Month]</span>
+                                        <span id="certYear">[Year]</span>
+                                    </p>
+
+                                    <p class="cert-grade" id="certGrade">with Distinction</p>
+
+                                    <div class="cert-details">
+                                        <div class="detail-item">
+                                            <span class="detail-label">STUDENT ID</span>
+                                            <span id="certId" class="detail-value">[Student ID]</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="cert-footer">
+                                        <div class="footer-left">
+                                            <div class="signature-block">
+                                                <div class="signature">
+                                                    <svg width="220" height="70" viewBox="0 0 220 70" xmlns="http://www.w3.org/2000/svg">
+                                                        <!-- Main signature strokes -->
+                                                        <path d="M20,50 C40,20 60,60 80,30 S120,10 140,40 S180,20 200,50" 
+                                                              fill="none" stroke="#003366" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M30,55 C60,45 100,60 140,50 S200,45 210,55" 
+                                                              fill="none" stroke="#003366" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+                                                        <path d="M50,20 C55,40 45,60 50,65" 
+                                                              fill="none" stroke="#003366" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+                                                    </svg>
+                                                </div>
+                                                <div class="line"></div>
+                                                <p>CEO & FOUNDER</p>
+                                                <p>Mawiz Technologies Ltd.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="footer-center">
+                                            <div class="seal-block">
+                                                <div class="seal">
+                                                    <div class="seal-inner">
+                                                        <span class="seal-text">MAWIZ<br>HUB</span>
+                                                    </div>
+                                                </div>
+                                                <div class="ribbon ribbon-left"></div>
+                                                <div class="ribbon ribbon-right"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="footer-right">
+                                            <div class="date-block">
+                                                <div class="date" id="certDate">April 25, 2026</div>
+                                                <div class="line"></div>
+                                                <p>Date Issued</p>
+                                            </div>
+
+                                            <div class="qr-block">
+                                                <div id="qrcode"></div>
+                                                <p>Verify</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- The actual print version (only visible when printing) -->
+    <div class="print-container">
+        <!-- The certificate element will be cloned here for printing -->
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
