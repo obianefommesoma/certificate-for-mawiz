@@ -244,15 +244,7 @@ body {
     line-height: 1;
 }
 
-.watermark::before {
-    content: 'MAWIZ';
-    display: block;
-}
 
-.watermark::after {
-    content: 'HUB';
-    display: block;
-}
 
 /* Complex Borders */
 .cert-border-outer {
