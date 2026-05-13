@@ -187,14 +187,21 @@ document.addEventListener('DOMContentLoaded', () => {
         downloadBtn.innerHTML = 'Generating...';
         downloadBtn.disabled = true;
 
-        // html2canvas sometimes struggles with CSS scaling and flexbox
-        // Adding a slight delay allows the DOM to settle after transform change
+        // Pre-warm the logo image to ensure it's in cache
+        const logoImg = document.querySelector('.cert-logo-img');
+        if (logoImg && !logoImg.complete) {
+            logoImg.onload = () => console.log('Logo warmed');
+        }
+
         setTimeout(() => {
             html2canvas(certElement, {
-                scale: 2, // High resolution
+                scale: 3, // Even higher resolution
                 backgroundColor: '#ffffff',
-                logging: false,
-                useCORS: true
+                logging: true, // Enable logging to see errors in console
+                useCORS: true,
+                allowTaint: true,
+                letterRendering: true,
+                imageTimeout: 15000, // Long timeout for images
             }).then(canvas => {
                 certElement.style.transform = originalTransform;
                 
